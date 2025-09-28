@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculatrice de Houss</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    .calc { display: inline-block; border: 1px solid #ccc; padding: 10px; border-radius: 8px; }
+    #result { width: 160px; height: 30px; margin-bottom: 10px; text-align: right; padding: 5px; }
+    button { width: 40px; height: 40px; margin: 2px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Calculatrice de Houss</h1>
+  <div class="calc">
+    <input type="text" id="result" disabled>
+    <br>
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button onclick="add('/')">÷</button><br>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button onclick="add('*')">×</button><br>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('-')">−</button><br>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="add('.')">.</button>
+    <button onclick="calculate()">=</button>
+    <button onclick="add('+')">+</button><br>
+
+    <button onclick="clearAll()" style="width:172px">C</button>
+  </div>
+
+  <script>
+    let result = document.getElementById('result');
+
+    function add(value) {
+      result.value += value;
+    }
+
+    function calculate() {
+      try {
+        result.value = eval(result.value);
+      } catch {
+        result.value = 'Erreur';
+      }
+    }
+
+    function clearAll() {
+      result.value = '';
+    }
+  </script>
+</body>
+</html>
